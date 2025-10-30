@@ -2462,12 +2462,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   udpReceiver: {fileID: 2103719153}
-  leftUpperArm: {fileID: 372813204}
-  leftForearm: {fileID: 1143970771}
-  rightUpperArm: {fileID: 1783421109}
-  rightForearm: {fileID: 1941069420}
+  leftUpperArm: {fileID: 1783421109}
+  leftForearm: {fileID: 1941069420}
+  rightUpperArm: {fileID: 372813204}
+  rightForearm: {fileID: 1143970771}
   lerpSpeed: 10
-  mirrorX: 1
 --- !u!4 &725024966
 Transform:
   m_ObjectHideFlags: 0

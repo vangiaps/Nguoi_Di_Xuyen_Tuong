@@ -14,7 +14,7 @@ public class PoseApplier2D : MonoBehaviour
 
     [Header("Options")]
     public float lerpSpeed = 10f;
-    public bool mirrorX = true; // webcam mirror
+    //public bool mirrorX = true;
 
     void Update()
     {
@@ -23,7 +23,7 @@ public class PoseApplier2D : MonoBehaviour
         if (string.IsNullOrEmpty(receivedData)) return;
 
         string[] parts = receivedData.Split(',');
-        if (parts.Length < 99) return; // 33 keypoints * 3
+        if (parts.Length < 99) return;
 
         Vector3[] kp = new Vector3[33];
         for (int i = 0; i < 33; i++)
@@ -32,24 +32,24 @@ public class PoseApplier2D : MonoBehaviour
             float x = ParseFloatSafe(parts[baseIdx]);
             float y = ParseFloatSafe(parts[baseIdx + 1]);
             float z = ParseFloatSafe(parts[baseIdx + 2]);
-            if (mirrorX) x = -x;
-            kp[i] = new Vector3(x, -y, 0); // chỉ dùng X, Y
+            //if (mirrorX) x = -x;
+            kp[i] = new Vector3(-x, -y, 0);
         }
 
-        // Chỉ lấy các điểm cần thiết
-        Vector2 Lshoulder = new Vector2(kp[11].x, kp[11].y);
-        Vector2 Lelbow = new Vector2(kp[13].x, kp[13].y);
-        Vector2 Lwrist = new Vector2(kp[15].x, kp[15].y);
+        // các điểm keypoit cánh tay
+        Vector2 Rshoulder = new Vector2(kp[11].x, kp[11].y);
+        Vector2 Relbow = new Vector2(kp[13].x, kp[13].y);
+        Vector2 Rwrist = new Vector2(kp[15].x, kp[15].y);
 
-        Vector2 Rshoulder = new Vector2(kp[12].x, kp[12].y);
-        Vector2 Relbow = new Vector2(kp[14].x, kp[14].y);
-        Vector2 Rwrist = new Vector2(kp[16].x, kp[16].y);
+        Vector2 Lshoulder = new Vector2(kp[12].x, kp[12].y);
+        Vector2 Lelbow = new Vector2(kp[14].x, kp[14].y);
+        Vector2 Lwrist = new Vector2(kp[16].x, kp[16].y);
 
         // Tính góc giữa các vector để xoay trong mặt phẳng 2D
-        ApplyArm2D(leftUpperArm, Lshoulder, Lelbow);
-        ApplyArm2D(leftForearm, Lelbow, Lwrist);
         ApplyArm2D(rightUpperArm, Rshoulder, Relbow);
         ApplyArm2D(rightForearm, Relbow, Rwrist);
+        ApplyArm2D(leftUpperArm, Lshoulder, Lelbow);
+        ApplyArm2D(leftForearm, Lelbow, Lwrist);
     }
 
     void ApplyArm2D(Transform bone, Vector2 from, Vector2 to)
