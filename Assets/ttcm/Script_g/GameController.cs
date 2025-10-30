@@ -64,8 +64,6 @@ public class GameController : MonoBehaviour
         if (canSpawn == true && index < countWall)
         {
             //int index = Random.Range(0, 4);
-
-            score += 1;
             uiController.UpdateCurrentScore(score);
 
             Spawner(index);
