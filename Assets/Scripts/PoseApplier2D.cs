@@ -45,7 +45,7 @@ public class PoseApplier2D : MonoBehaviour
         Vector2 Lelbow = new Vector2(kp[14].x, kp[14].y);
         Vector2 Lwrist = new Vector2(kp[16].x, kp[16].y);
 
-        // Tính góc giữa các vector để xoay trong mặt phẳng 2D
+        // góc giữa các vector để xoay trong mặt phẳng 2D
         ApplyArm2D(rightUpperArm, Rshoulder, Relbow);
         ApplyArm2D(rightForearm, Relbow, Rwrist);
         ApplyArm2D(leftUpperArm, Lshoulder, Lelbow);
@@ -61,7 +61,7 @@ public class PoseApplier2D : MonoBehaviour
         // Tính góc theo mặt phẳng XY (Z rotation)
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + 90f;
 
-        // Giới hạn chỉ xoay quanh trục Z (2D)
+        // trục Z
         Quaternion targetRot = Quaternion.Euler(0, 0, angle);
         bone.rotation = Quaternion.Lerp(bone.rotation, targetRot, Time.deltaTime * lerpSpeed);
     }

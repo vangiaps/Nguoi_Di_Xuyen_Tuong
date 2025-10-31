@@ -6,7 +6,7 @@ using System.Threading;
 
 public class UDPReceive : MonoBehaviour
 {
-    public string data = "";  // Dữ liệu pose nhận được
+    public string data = "";
     private UdpClient client;
     private Thread receiveThread;
     private bool startReceiving = true;
@@ -34,7 +34,7 @@ public class UDPReceive : MonoBehaviour
             }
             catch (System.Exception e)
             {
-                if (startReceiving)  // Chỉ log nếu chưa quit
+                if (startReceiving)
                 {
                     Debug.LogError("UDP Error: " + e.Message);
                 }
@@ -44,14 +44,13 @@ public class UDPReceive : MonoBehaviour
 
     void OnApplicationQuit()
     {
-        startReceiving = false;  // Dừng loop gracefully
-        client?.Close();  // Đóng socket
-        // Bỏ Abort() để tránh lỗi
+        startReceiving = false;
+        client?.Close();
         Debug.Log("UDP Receiver stopped");
     }
 
     void OnDestroy()
     {
-        OnApplicationQuit();  // Gọi khi destroy object
+        OnApplicationQuit();  
     }
 }

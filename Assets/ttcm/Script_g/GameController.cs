@@ -18,7 +18,7 @@ public class GameController : MonoBehaviour
 
     public bool canSpawn = false;
     public bool lose = false;
-    bool start = true;
+    bool run = true;
     private int countWall;
     private int index;
     public int score;
@@ -73,11 +73,11 @@ public class GameController : MonoBehaviour
     }
     public virtual void LoseGame()
     {
-        if (start) // chong_bi_goi_lien_tuc
+        if (run) // chong_bi_goi_lien_tuc
         {
           Debug.Log("Thua");
             animator.SetTrigger("fall");
-            start = false;
+            run = false;
 
             uiController.ShowEndPanel(false, score);
         }
